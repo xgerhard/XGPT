@@ -223,6 +223,17 @@ class CommandTest extends TestCase
         Http::assertNothingSent();
     }
 
+    public function test_nightbot_timer_error_replies_without_asking_the_ai(): void
+    {
+        Http::preventStrayRequests();
+
+        $reply = $this->get('/api/command?q='.urlencode('[variable not permitted in timers]'))->assertOk()->getContent();
+
+        $this->assertSame(CommandController::TIMER_ERROR_REPLY, $reply);
+        $this->assertSame(0, Conversation::count());
+        Http::assertNothingSent();
+    }
+
     public function test_sends_the_channel_prompt_and_the_length_rule(): void
     {
         $this->channel()->settings()->update(['end_instructions' => 'custom']);

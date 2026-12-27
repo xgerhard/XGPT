@@ -28,6 +28,10 @@ class CommandController extends Controller
         "Still here, still listening. What's on your mind?",
     ];
 
+    // Nightbot sends this as the question when a timer uses $(querystring), on every run of the timer
+    public const TIMER_ERROR = '[variable not permitted in timers]';
+    public const TIMER_ERROR_REPLY = "Error: Nightbot doesn't allow the querystring variable in timers.";
+
     /**
      * A length instruction some channels still append to the query in their command, like "answer in 150
      * characters or less" (also the "150% 20characters" form a doubled "%%20" decodes to) or "keep all
@@ -44,6 +48,10 @@ class CommandController extends Controller
 
             if ($query == '') {
                 return $xgpt->mention(Arr::random(self::NO_QUESTION_REPLIES));
+            }
+
+            if (strcasecmp($query, self::TIMER_ERROR) === 0) {
+                return self::TIMER_ERROR_REPLY;
             }
 
             $messageParts = explode(' ', $query);
