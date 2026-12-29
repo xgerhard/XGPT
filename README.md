@@ -70,6 +70,7 @@ Fill in `.env`:
 | `OPENAI_API_KEY` | Answering questions |
 | `NIGHTBOT_*`, `TWITCH_*`, `KICK_*` | Signing in, only for the platforms you use. The callback URL is `<APP_URL>/login/<platform>/callback` |
 | `CLOUDFLARE_SECRET` | Optional, only when the site runs behind Cloudflare |
+| `SENTRY_LARAVEL_DSN` | Optional, sends errors to [Sentry](https://sentry.io) |
 
 Then create the tables and start the server:
 
