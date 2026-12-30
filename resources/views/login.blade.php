@@ -26,6 +26,9 @@
     <main class="signin">
         <a class="logo" href="/">XGPT</a>
         <p>Sign in to customize your AI chatbot.</p>
+        @if(Session::has('message'))
+        <div class="alert {{ Session::get('alert-class', 'alert-success') }}" role="alert">{{ Session::get('message') }}</div>
+        @endif
         <a href="/login/nightbot" class="btn btn-nightbot">Sign in with Nightbot</a>
         <div class="or">or</div>
         <a href="/login/twitch" class="btn btn-twitch">Sign in with Twitch</a>
