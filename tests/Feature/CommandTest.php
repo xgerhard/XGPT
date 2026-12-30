@@ -399,6 +399,20 @@ class CommandTest extends TestCase
         $this->assertDatabaseHas('users', ['provider' => 'kick', 'provider_id' => '7', 'name' => 'kickchan']);
     }
 
+    public function test_invalid_state_redirects_and_is_logged(): void
+    {
+        Log::spy();
+
+        foreach (['nightbot', 'twitch', 'kick'] as $platform) {
+            $this->withSession(['state' => 'used'])->get("/login/$platform/callback?code=c&state=other")->assertRedirect('/login');
+            $this->assertGuest();
+            $this->get('/login')->assertSee('please try again');
+            Log::shouldHaveReceived('warning')->with('Sign in with an invalid state', ['platform' => $platform, 'signed_in' => false, 'session_cookie' => false])->once();
+        }
+
+        $this->actingAs($this->channel())->get('/login/nightbot/callback?code=c&state=other')->assertRedirect('/settings');
+    }
+
     public function test_install_shows_both_commands_and_settings_saves_settings(): void
     {
         Http::preventStrayRequests();
