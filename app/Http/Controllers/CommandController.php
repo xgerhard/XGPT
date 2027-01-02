@@ -81,7 +81,7 @@ class CommandController extends Controller
             return 'Error: The AI took too long to respond. Please try again in a bit.';
         } catch (\Throwable $e) {
             report($e);
-            return 'Error: Unknown error occurred, please contact xgerhard';
+            return 'Error: Unexpected error occurred, please try again in a bit.';
         }
     }
 

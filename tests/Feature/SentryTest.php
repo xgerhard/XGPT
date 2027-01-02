@@ -38,7 +38,7 @@ class SentryTest extends TestCase
 
         $this->withHeaders(['X-Origin-Secret' => 'cf-secret', 'Nightbot-Response-Url' => 'https://nightbot.test/private'])
             ->get('/api/command?q=viewer-question')
-            ->assertSee('Unknown error occurred');
+            ->assertSee('Unexpected error occurred');
 
         $this->assertCount(1, $events);
         $this->assertStringContainsString('No answer from OpenAI', $events[0]->getExceptions()[0]->getValue());

@@ -306,7 +306,7 @@ class CommandTest extends TestCase
         Exceptions::fake();
         Http::fake(['*' => Http::response(['error' => ['type' => 'invalid_request_error', 'message' => 'nope']], 400)]);
 
-        $this->get('/api/command?q=hi')->assertOk()->assertSee('Unknown error');
+        $this->get('/api/command?q=hi')->assertOk()->assertSee('Unexpected error');
         Exceptions::assertReported(fn (\RuntimeException $e) => str_contains($e->getMessage(), 'nope'));
     }
 
@@ -336,7 +336,7 @@ class CommandTest extends TestCase
         Exceptions::fake();
         $this->fakeReply('');
 
-        $this->get('/api/command?q=hi')->assertSee('Unknown error');
+        $this->get('/api/command?q=hi')->assertSee('Unexpected error');
         $this->assertDatabaseMissing('conversation_messages', ['role' => 'assistant']);
     }
 
